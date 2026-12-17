@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLUCIONES ELECTRÓNICAS Y REFRIGERACIÓN S.A.S. | Barranquilla</title>
+  <style>
+    :root {
+      --bg-white: #ffffff;
+      --bg-soft: #f6fafe;
+      --blue-logo: #29a3d9;
+      --blue-dark: #14365d;
+      --blue-mid: #1d5b8c;
+      --text-main: #1f2937;
+      --text-muted: #5b6778;
+      --border-light: #e3edf7;
+      --wa-green: #1ea852;
+      --wa-green-dark: #15843f;
+      --wa-yellow: #facc15;
+      --wa-yellow-text: #1c1917;
+      --star-gold: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-white);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fondo ambiental con el logo circular geométrico flotando muy lentamente */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-logo {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      opacity: 0.075;
+      color: var(--blue-logo);
+      animation: gentleFloat linear infinite;
+    }
+
+    .ambient-logo:nth-child(1) {
+      top: 9%;
+      left: 6%;
+      width: 52px;
+      height: 52px;
+      animation-duration: 46s;
+      animation-delay: -6s;
+    }
+
+    .ambient-logo:nth-child(2) {
+      top: 18%;
+      right: 9%;
+      width: 66px;
+      height: 66px;
+      animation-duration: 54s;
+      animation-delay: -18s;
+    }
+
+    .ambient-logo:nth-child(3) {
+      top: 42%;
+      left: 11%;
+      width: 48px;
+      height: 48px;
+      animation-duration: 50s;
+      animation-delay: -27s;
+    }
+
+    .ambient-logo:nth-child(4) {
+      top: 52%;
+      right: 6%;
+      width: 56px;
+      height: 56px;
+      animation-duration: 48s;
+      animation-delay: -11s;
+    }
+
+    .ambient-logo:nth-child(5) {
+      top: 76%;
+      left: 16%;
+      width: 62px;
+      height: 62px;
+      animation-duration: 56s;
+      animation-delay: -22s;
+    }
+
+    .ambient-logo:nth-child(6) {
+      top: 84%;
+      right: 15%;
+      width: 50px;
+      height: 50px;
+      animation-duration: 44s;
+      animation-delay: -14s;
+    }
+
+    @keyframes gentleFloat {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+      50% {
+        transform: translate3d(14px, -18px, 0) rotate(12deg);
+      }
+      100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+    }
+
+    /* Capa de contenido encima del fondo ambiental */
+    .site-layer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Sticky Header */
+    header.sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 74px;
+      padding: 10px 0;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--blue-dark);
+    }
+
+    .brand-logo-svg {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      color: var(--blue-logo);
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--blue-dark);
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--blue-mid);
+      letter-spacing: 0.03em;
+    }
+
+    nav.nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav.nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+
+    nav.nav-links a:hover {
+      color: var(--blue-logo);
+    }
+
+    /* Botón WhatsApp con transición suave de verde a amarillo */
+    .btn-wa-shift {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background-color: var(--wa-green);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 2px solid transparent;
+      box-shadow: 0 8px 20px rgba(30, 168, 82, 0.22);
+      transition: background-color 0.45s ease, color 0.45s ease, transform 0.25s ease, box-shadow 0.45s ease, border-color 0.45s ease;
+      cursor: pointer;
+    }
+
+    .btn-wa-shift:hover,
+    .btn-wa-shift:focus-visible {
+      background-color: var(--wa-yellow);
+      color: var(--wa-yellow-text);
+      border-color: #eab308;
+      box-shadow: 0 10px 24px rgba(250, 204, 21, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .header-cta {
+      padding: 9px 16px;
+      font-size: 0.85rem;
+    }
+
+    /* Hero Section Centrada */
+    .hero {
+      padding: 72px 0 64px;
+      text-align: center;
+    }
+
+    .hero-box {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .hero-logo-svg {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 20px;
+      display: block;
+      color: var(--blue-logo);
+    }
+
+    .hero-company-name {
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      font-weight: 800;
+      color: var(--blue-dark);
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 3.8vw, 2.45rem);
+      line-height: 1.2;
+      color: var(--blue-mid);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-phone-note {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Secciones generales */
+    section.content-section {
+      padding: 64px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      color: var(--blue-dark);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-heading p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Scroll Reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .service-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(20, 54, 93, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(20, 54, 93, 0.09);
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      display: block;
+      background: var(--bg-soft);
+    }
+
+    .service-card-body {
+      padding: 18px;
+    }
+
+    .service-card-body h3 {
+      font-size: 1.05rem;
+      color: var(--blue-dark);
+      margin-bottom: 8px;
+    }
+
+    .service-card-body p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Carousel / Slider */
+    .carousel-wrapper {
+      position: relative;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+
+    .carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slide-card {
+      flex: 0 0 calc(50% - 8px);
+      min-width: 280px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    @media (max-width: 680px) {
+      .slide-card {
+        flex: 0 0 100%;
+      }
+    }
+
+    .slide-card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slide-caption {
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      color: var(--blue-dark);
+      font-weight: 600;
+    }
+
+    .carousel-controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .carousel-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid #c9ddf0;
+      background: var(--bg-white);
+      color: var(--blue-dark);
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .carousel-btn:hover {
+      background: var(--blue-logo);
+      color: #ffffff;
+      border-color: var(--blue-logo);
+    }
+
+    /* Testimonials */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .review-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 6px 18px rgba(20, 54, 93, 0.04);
+    }
+
+    .review-stars {
+      color: var(--star-gold);
+      font-size: 1rem;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .review-quote {
+      font-size: 0.98rem;
+      color: var(--text-main);
+      font-style: italic;
+      margin-bottom: 14px;
+    }
+
+    .review-author {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+    }
+
+    /* Location & Fair Prices Banner */
+    .location-banner {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 40px 26px;
+      text-align: center;
+    }
+
+    .location-banner h2 {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      color: var(--blue-dark);
+      margin-bottom: 12px;
+    }
+
+    .location-banner .price-highlight {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--blue-mid);
+      margin-bottom: 18px;
+    }
+
+    .location-details {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      margin-bottom: 26px;
+    }
+
+    /* Minimalist Footer */
+    footer.site-footer {
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-white);
+      padding: 28px 0 42px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Floating WhatsApp Button */
+    .floating-wa {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      padding: 13px 20px;
+      border-radius: 999px;
+    }
+
+    @media (max-width: 768px) {
+      nav.nav-links {
+        display: none;
+      }
+
+      .floating-wa .wa-label {
+        display: none;
+      }
+
+      .floating-wa {
+        width: 54px;
+        height: 54px;
+        padding: 0;
+        border-radius: 50%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Símbolo SVG compartido del logo circular geométrico -->
+  <svg style="display:none" aria-hidden="true">
+    <defs>
+      <g id="soluciones-circular-logo">
+        <!-- Anillo exterior -->
+        <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="5" />
+        <!-- Segmentos curvos entrelazados en el centro -->
+        <path d="M50 18 C36 18, 26 28, 26 40 C26 46, 30 50, 36 50 L45 50 C48 50, 50 47, 50 44 Z" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linejoin="round" />
+        <path d="M82 50 C82 36, 72 26, 60 26 C54 26, 50 30, 50 36 L50 45 C50 48, 53 50, 56 50 Z" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linejoin="round" />
+        <path d="M50 82 C64 82, 74 72, 74 60 C74 54, 70 50, 64 50 L55 50 C52 50, 50 53, 50 56 Z" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linejoin="round" />
+        <path d="M18 50 C18 64, 28 74, 40 74 C46 74, 50 70, 50 64 L50 55 C50 52, 47 50, 44 50 Z" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linejoin="round" />
+        <!-- Aspas tipo T simétricas -->
+        <line x1="50" y1="9" x2="50" y2="21" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+        <line x1="42" y1="9" x2="58" y2="9" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+
+        <line x1="91" y1="50" x2="79" y2="50" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+        <line x1="91" y1="42" x2="91" y2="58" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+
+        <line x1="50" y1="91" x2="50" y2="79" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+        <line x1="42" y1="91" x2="58" y2="91" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+
+        <line x1="9" y1="50" x2="21" y2="50" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+        <line x1="9" y1="42" x2="9" y2="58" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Fondo ambiental con movimiento lento y baja opacidad -->
+  <div class="ambient-bg" aria-hidden="true">
+    <svg class="ambient-logo" viewBox="0 0 100 100"><use href="#soluciones-circular-logo"></use></svg>
+    <svg class="ambient-logo" viewBox="0 0 100 100"><use href="#soluciones-circular-logo"></use></svg>
+    <svg class="ambient-logo" viewBox="0 0 100 100"><use href="#soluciones-circular-logo"></use></svg>
+    <svg class="ambient-logo" viewBox="0 0 100 100"><use href="#soluciones-circular-logo"></use></svg>
+    <svg class="ambient-logo" viewBox="0 0 100 100"><use href="#soluciones-circular-logo"></use></svg>
+    <svg class="ambient-logo" viewBox="0 0 100 100"><use href="#soluciones-circular-logo"></use></svg>
+  </div>
+
+  <div class="site-layer">
+    <!-- Sticky Header -->
+    <header class="sticky-header">
+      <div class="container header-inner">
+        <a href="#inicio" class="brand-link">
+          <svg class="brand-logo-svg" viewBox="0 0 100 100" aria-label="Logo Soluciones Electrónicas y Refrigeración S.A.S.">
+            <use href="#soluciones-circular-logo"></use>
+          </svg>
+          <span class="brand-text-wrap">
+            <span class="brand-title">SOLUCIONES</span>
+            <span class="brand-sub">ELECTRÓNICAS Y REFRIGERACIÓN S.A.S.</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="#servicios">Servicios</a>
+          <a href="#trabajos">Trabajos</a>
+          <a href="#resenas">Reseñas</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+
+        <a
+          href="https://wa.me/573162870672?text=Hola%2C%20quiero%20cotizar%20un%20servicio%20de%20aire%20acondicionado%20o%20refrigeraci%C3%B3n%20en%20Barranquilla."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-wa-shift header-cta"
+        >
+          Cotizar por WhatsApp
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero Section Centrada -->
+    <section id="inicio" class="hero">
+      <div class="container hero-box">
+        <svg class="hero-logo-svg" viewBox="0 0 100 100" aria-label="Logo circular Soluciones Electrónicas y Refrigeración S.A.S.">
+          <use href="#soluciones-circular-logo"></use>
+        </svg>
+        <div class="hero-company-name">SOLUCIONES ELECTRÓNICAS Y REFRIGERACIÓN S.A.S.</div>
+        <h1>Expertos en climatización y refrigeración en Barranquilla</h1>
+        <p>
+          Con años de experiencia, SOLUCIONES ELECTRÓNICAS Y REFRIGERACIÓN S.A.S. te ofrece soluciones personalizadas y de alta calidad para tus sistemas de aire acondicionado. Confía en nosotros para un ambiente fresco y eficiente.
+        </p>
+        <div class="hero-actions">
+          <a
+            href="https://wa.me/573162870672?text=Hola%2C%20necesito%20atenci%C3%B3n%20t%C3%A9cnica%20en%20Barranquilla."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-wa-shift"
+          >
+            Contáctanos por WhatsApp
+          </a>
+          <span class="hero-phone-note">WhatsApp principal: +57 316 2870672</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Grid con Scroll Reveal -->
+    <section id="servicios" class="content-section">
+      <div class="container">
+        <div class="section-heading reveal-item">
+          <h2>Nuestros Servicios</h2>
+          <p>Soluciones técnicas confiables para hogares, locales comerciales e industrias</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal-item">
+            <img src="img/mantenimiento-split.jpg" alt="Mantenimiento preventivo y correctivo de aires acondicionados" />
+            <div class="service-card-body">
+              <h3>Mantenimiento Preventivo y Correctivo</h3>
+              <p>Limpieza profunda, revisión eléctrica y ajustes para prolongar la vida útil y el rendimiento de tus equipos.</p>
+            </div>
+          </article>
+
+          <article class="service-card reveal-item">
+            <img src="img/instalacion-ductos.jpg" alt="Instalación de ductos y sistemas de climatización" />
+            <div class="service-card-body">
+              <h3>Instalación de Equipos y Ductos</h3>
+              <p>Montaje limpio y seguro de unidades split, equipos centrales y ductos con distribución de aire eficiente.</p>
+            </div>
+          </article>
+
+          <article class="service-card reveal-item">
+            <img src="img/refrigeracion-comercial.jpg" alt="Sistemas de refrigeración comercial e industrial" />
+            <div class="service-card-body">
+              <h3>Refrigeración Comercial e Industrial</h3>
+              <p>Soporte y puesta a punto para unidades condensadoras y equipos de enfriamiento de alto exigimiento.</p>
+            </div>
+          </article>
+
+          <article class="service-card reveal-item">
+            <img src="img/diagnostico-manometros.jpg" alt="Revisión técnica con manómetros y carga de refrigerante" />
+            <div class="service-card-body">
+              <h3>Diagnóstico y Carga con Manómetros</h3>
+              <p>Medición precisa de presiones y detección de fallas para garantizar un enfriamiento óptimo y honesto.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Carousel / Slider de Trabajos -->
+    <section id="trabajos" class="content-section">
+      <div class="container">
+        <div class="section-heading reveal-item">
+          <h2>Nuestros Trabajos</h2>
+          <p>Desliza para ver muestras de instalación, revisión y refrigeración</p>
+        </div>
+
+        <div class="carousel-wrapper reveal-item">
+          <div class="carousel-track" id="workCarousel">
+            <div class="slide-card">
+              <img src="img/trabajo-1.jpg" alt="Técnico revisando unidad exterior de aire acondicionado" />
+              <div class="slide-caption">Revisión técnica en unidad exterior</div>
+            </div>
+            <div class="slide-card">
+              <img src="img/trabajo-2.jpg" alt="Batería de unidades condensadoras instaladas" />
+              <div class="slide-caption">Equipos de refrigeración y condensación</div>
+            </div>
+            <div class="slide-card">
+              <img src="img/trabajo-3.jpg" alt="Técnicos inspeccionando ductos de aire en techo" />
+              <div class="slide-caption">Inspección de ductos y climatización</div>
+            </div>
+            <div class="slide-card">
+              <img src="img/trabajo-4.jpg" alt="Medición de presiones con manómetros" />
+              <div class="slide-caption">Control de presiones y diagnóstico técnico</div>
+            </div>
+          </div>
+
+          <div class="carousel-controls">
+            <button type="button" class="carousel-btn" id="prevSlide" aria-label="Anterior">&#8592;</button>
+            <button type="button" class="carousel-btn" id="nextSlide" aria-label="Siguiente">&#8594;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social Proof / Reseñas -->
+    <section id="resenas" class="content-section">
+      <div class="container">
+        <div class="section-heading reveal-item">
+          <h2>Lo que dicen nuestros clientes</h2>
+          <p>Respaldo real de personas que confían en nuestro servicio</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="review-card reveal-item">
+            <div class="review-stars" aria-label="5 de 5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-quote">"Exelente servicio y atención hacia el cliente"</p>
+            <div class="review-author">Jane Kelly</div>
+          </article>
+
+          <article class="review-card reveal-item">
+            <div class="review-stars" aria-label="5 de 5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-quote">"Súper el personal de trabajo, buena atención."</p>
+            <div class="review-author">Yuranis Ramos</div>
+          </article>
+
+          <article class="review-card reveal-item">
+            <div class="review-stars" aria-label="5 de 5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-quote">"Excelente atención y servicio"</p>
+            <div class="review-author">Geraldinne Patiño Basto</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ubicación, Precios Justos y CTA Final -->
+    <section id="contacto" class="content-section">
+      <div class="container">
+        <div class="location-banner reveal-item">
+          <h2>Los mejores precios en Barranquilla</h2>
+          <p class="price-highlight">Trabajo honesto, diagnóstico claro y atención directa</p>
+          <div class="location-details">
+            <span><strong>Dirección:</strong> Cra. 37 #53 - 30, Suroccidente, Barranquilla, Atlántico</span>
+            <span><strong>Teléfonos:</strong> 3005931505 - 3032735</span>
+            <span><strong>WhatsApp principal:</strong> +57 316 2870672</span>
+          </div>
+          <a
+            href="https://wa.me/573162870672?text=Hola%20SOLUCIONES%20ELECTR%C3%93NICAS%20Y%20REFRIGERACI%C3%93N%20S.A.S.%2C%20quisiera%20pedir%20informaci%C3%B3n%20y%20precios%20en%20Barranquilla."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-wa-shift"
+          >
+            Contáctanos por WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimalist Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <p><strong>SOLUCIONES ELECTRÓNICAS Y REFRIGERACIÓN S.A.S.</strong> — Cra. 37 #53 - 30, Suroccidente, Barranquilla, Atlántico</p>
+        <p>Teléfonos: 3005931505 - 3032735 | WhatsApp: +57 316 2870672</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a
+    href="https://wa.me/573162870672?text=Hola%2C%20quiero%20contactarlos%20por%20WhatsApp."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="btn-wa-shift floating-wa"
+    aria-label="Contáctanos por WhatsApp al +57 316 2870672"
+  >
+    <span>WA</span>
+    <span class="wa-label">+57 316 2870672</span>
+  </a>
+
+  <script>
+    // Animación Scroll Reveal al desplazarse
+    const revealEls = document.querySelectorAll('.reveal-item');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealEls.forEach((el) => observer.observe(el));
+
+    // Controles del carrusel
+    const track = document.getElementById('workCarousel');
+    const prevBtn = document.getElementById('prevSlide');
+    const nextBtn = document.getElementById('nextSlide');
+
+    if (track && prevBtn && nextBtn) {
+      const getStep = () => {
+        const card = track.querySelector('.slide-card');
+        return card ? card.getBoundingClientRect().width + 16 : 320;
+      };
+
+      prevBtn.addEventListener('click', () => {
+        track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+      });
+
+      nextBtn.addEventListener('click', () => {
+        track.scrollBy({ left: getStep(), behavior: 'smooth' });
+      });
+    }
+  </script>
+</body>
+</html>
