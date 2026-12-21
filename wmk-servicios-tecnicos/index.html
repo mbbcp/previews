@@ -71,10 +71,43 @@
       text-align: center;
     }
     .logo-frame {
-      max-width: 520px; margin: 0 auto 26px; padding: 26px 22px;
-      border-radius: 22px; background: #ffffff;
+      max-width: 700px; margin: 0 auto 28px; padding: 22px 30px 20px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #ffffff 0%, #f4f7fb 100%);
       border: 1px solid var(--border-subtle);
-      box-shadow: 0 10px 30px rgba(11, 99, 206, 0.14);
+      box-shadow: 0 14px 34px rgba(11, 99, 206, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+    }
+    .logo-frame img { display: block; width: 100%; height: auto; }
+    @media (max-width: 640px) {
+      .logo-frame { padding: 14px 12px 12px; border-radius: 18px; margin-bottom: 22px; }
+      .hero-card { padding: 22px 16px 30px; }
+    }
+
+    /* Banner oficial de servicios */
+    .brand-showcase { margin: 44px auto 0; }
+    .brand-showcase figure {
+      background: var(--bg-surface); border-radius: 28px; padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: var(--shadow-soft);
+    }
+    .brand-showcase img {
+      display: block; width: 100%; height: auto; border-radius: 18px;
+      border: 1px solid rgba(11, 99, 206, 0.18);
+    }
+    .brand-showcase figcaption {
+      text-align: center; color: var(--ink-muted); font-size: 0.92rem; font-weight: 600;
+      padding: 12px 8px 4px;
+    }
+    .showcase-link { display: block; border-radius: 18px; }
+    .showcase-link:focus-visible { outline: 3px solid var(--blue-accent); outline-offset: 3px; }
+    .showcase-zoom-hint { display: none; }
+    @media (max-width: 760px) {
+      .brand-showcase figure { padding: 8px; border-radius: 20px; }
+      .brand-showcase img, .showcase-link { border-radius: 14px; }
+      .brand-showcase figcaption { font-size: 0.82rem; padding: 10px 6px 2px; }
+      .showcase-zoom-hint {
+        display: inline; color: var(--blue-primary); font-weight: 700;
+      }
     }
     /* Reemplazar con ruta de la imagen del logo: <img src="img/logo-wmk.jpg" alt="Logo WMK Servicios Técnicos" /> */
     .logo-wordmark { display: flex; flex-direction: column; align-items: center; gap: 6px; }
@@ -232,12 +265,7 @@
     <section id="inicio" class="hero">
       <div class="hero-card">
         <div class="logo-frame">
-          <!-- Reemplazar con ruta/base64 de la imagen del logo WMK (1000309896_2.jpg), que no llegó adjunta al correo -->
-          <div class="logo-wordmark" role="img" aria-label="WMK Servicios Técnicos – Redes, Seguridad y Electricidad">
-            <span class="wmk">WMK</span>
-            <span class="name">Servicios Técnicos</span>
-            <span class="lines">Redes <i></i> Seguridad <i></i> Electricidad</span>
-          </div>
+          <img src="img/wmk-logo.jpg" alt="Logo de WMK Servicios Técnicos – Redes, Seguridad y Electricidad" width="1010" height="371" fetchpriority="high" />
         </div>
         <span class="eyebrow">Barranquilla, Atlántico · Hogares y empresas</span>
         <h1>Protegemos <span>lo que más te importa</span></h1>
@@ -254,6 +282,16 @@
           <a class="btn btn-secondary" href="#servicios">Ver servicios</a>
         </div>
       </div>
+    </section>
+
+    <!-- Banner oficial de servicios -->
+    <section class="brand-showcase" aria-label="Banner de servicios de WMK Servicios Técnicos">
+      <figure>
+        <a class="showcase-link" href="img/wmk-banner.jpg" target="_blank" rel="noopener" aria-label="Abrir el banner de WMK Servicios Técnicos en tamaño completo">
+          <img src="img/wmk-banner.jpg" alt="Banner de WMK Servicios Técnicos: Protegemos lo que más te importa. Cableado estructurado, seguridad electrónica, protección perimetral, comunicación interna y electricidad. Calle 116 # 42B-91, Barranquilla. Teléfono 305 231 4351. Lunes a viernes de 9:00 a.m. a 6:00 p.m." width="1078" height="478" loading="lazy" />
+        </a>
+        <figcaption>Redes · Seguridad · Electricidad — Calidad, Seguridad y Confianza<span class="showcase-zoom-hint"> · Toca el banner para ampliarlo</span></figcaption>
+      </figure>
     </section>
 
     <!-- Servicios -->
